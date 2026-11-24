@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KeyVault — offline password manager</title>
+<meta name="description" content="A fully offline, encrypted password manager. Your vault never leaves your device.">
+<meta name="color-scheme" content="dark light">
+<meta id="themeColor" name="theme-color" content="#0d1015">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script src="theme-init.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.6.5 3.1.6 4.7"/><path d="M8.6 5.6A6 6 0 0 1 18 11c0 3-.4 5.1-1 6.6"/><path d="M6 8.4A6 6 0 0 0 6 11c0 3 .5 5.1 1.5 7.2"/><path d="M12 6.2A4.8 4.8 0 0 1 16.8 11c0 2-.2 3.6-.7 5.2"/><path d="M9.6 3.4A8 8 0 0 1 20 11c0 2.6-.5 4.6-1 6.2"/><path d="M4 6.4A7 7 0 0 0 3 11c0 2.6.5 4.6 1.5 6.6"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+</svg>
+
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="spinner"></div>
+    <p>Opening vault…</p>
+  </div>
+</div>
+
+<!-- ===================== LOCK SCREEN ===================== -->
+<div id="lockScreen" class="lockscreen" hidden>
+  <div class="lock-card">
+    <div class="lock-brand">
+      <span class="logo"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+      <div>
+        <h1>KeyVault</h1>
+        <p id="lockSub">Your private, offline password vault.</p>
+      </div>
+    </div>
+
+    <form id="authForm" class="stack" novalidate>
+      <div class="field">
+        <label for="authPw" id="authPwLabel">Master password</label>
+        <div class="input-wrap">
+          <input id="authPw" class="input" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="authMsg">
+          <button type="button" class="icon-btn in-field" id="authPwToggle" aria-label="Show password" title="Show password"><svg class="icon"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+
+      <div class="field" id="confirmWrap" hidden>
+        <label for="authPw2">Confirm master password</label>
+        <input id="authPw2" class="input" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+
+      <div id="meterWrap" class="meter-wrap" hidden>
+        <div class="meter"><div id="meterBar" class="meter-bar lvl-0"></div></div>
+        <span id="meterLabel" class="meter-label">Strength</span>
+      </div>
+
+      <div class="field" id="hintWrap" hidden>
+        <label for="authHint">Password hint <span class="muted">(optional, not encrypted)</span></label>
+        <input id="authHint" class="input" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. the phrase we used at the cabin">
+      </div>
+
+      <div id="authMsg" class="inline-msg" role="alert" hidden></div>
+
+      <button type="submit" class="btn primary block" id="authSubmit">Unlock</button>
+
+      <div id="bioWrap" class="bio-wrap" hidden>
+        <div class="or-divider"><span>or</span></div>
+        <button type="button" class="btn bio-btn" id="bioUnlockBtn">
+          <svg class="icon"><use href="#i-fingerprint"/></svg>
+          <span id="bioUnlockLabel">Unlock with device biometrics</span>
+        </button>
+      </div>
+
+      <button type="button" class="link center" id="hintBtn" hidden>Show password hint</button>
+      <div id="hintText" class="hint-text" hidden></div>
+    </form>
+
+    <div id="createNote" class="notice" hidden>
+      <svg class="icon"><use href="#i-alert"/></svg>
+      <p>There is no password reset and no recovery service. After creating the vault, set up a recovery key and keep the printed copy separate from your backups. Without the master password or a recovery key, the vault cannot be opened.</p>
+    </div>
+
+    <p id="lockBackup" class="lock-backup" hidden></p>
+
+    <div class="lock-links">
+      <button type="button" class="link" id="restoreBtn">Restore from a backup file</button>
+      <button type="button" class="link" id="recoveryBtn" hidden>Use recovery key</button>
+      <button type="button" class="link" id="lockDownloadBtn" hidden>Download encrypted vault</button>
+      <button type="button" class="link danger" id="forgetBtn" hidden>Delete vault from this browser</button>
+    </div>
+
+    <p class="fineprint">
+      <svg class="icon"><use href="#i-lock"/></svg>
+      Runs entirely in your browser. No servers, no accounts, no tracking.
+    </p>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <button class="icon-btn only-narrow" id="menuBtn" aria-label="Open menu" title="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <div class="brand">
+      <span class="logo small"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+      <span class="brand-name">KeyVault</span>
+    </div>
+
+    <div class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search vault" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search vault">
+      <kbd class="kbd only-wide">Ctrl K</kbd>
+    </div>
+
+    <div class="top-actions">
+      <button id="backupChip" class="backup-chip" type="button" title="Backup status">
+        <span class="dot"></span>
+        <span class="backup-text">Backup</span>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme"><svg class="icon"><use href="#i-sun"/></svg></button>
+      <button id="lockBtn" class="icon-btn" type="button" aria-label="Lock vault" title="Lock vault"><svg class="icon"><use href="#i-lock"/></svg></button>
+    </div>
+  </header>
+
+  <div id="banners" class="banners" hidden></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Vault navigation">
+      <div class="side-scroll">
+        <div class="side-label">Library</div>
+        <nav id="viewList" class="side-nav"></nav>
+        <div class="side-label row">
+          <span>Categories</span>
+          <button id="addCatBtn" class="icon-btn tiny" type="button" aria-label="New category" title="New category"><svg class="icon"><use href="#i-plus"/></svg></button>
+        </div>
+        <nav id="catList" class="side-nav"></nav>
+      </div>
+      <div class="side-foot">
+        <button id="settingsBtn" class="side-btn" type="button">
+          <svg class="icon"><use href="#i-settings"/></svg><span>Settings</span>
+        </button>
+        <p class="side-note"><svg class="icon"><use href="#i-lock"/></svg> Encrypted on this device</p>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <main class="main">
+      <section id="listPane" class="list-pane" aria-label="Items">
+        <div class="pane-head">
+          <div class="pane-title">
+            <h2 id="listTitle">All items</h2>
+            <span id="listCount" class="count"></span>
+          </div>
+          <div class="pane-tools">
+            <select id="sortSelect" class="select small" aria-label="Sort items">
+              <option value="title">A–Z</option>
+              <option value="updated">Recent</option>
+              <option value="created">Newest</option>
+            </select>
+            <button id="newItemBtn" class="btn primary sm" type="button">
+              <svg class="icon"><use href="#i-plus"/></svg><span class="only-wide">New</span><span class="only-narrow">Add</span>
+            </button>
+          </div>
+        </div>
+        <div id="list" class="list" role="list"></div>
+      </section>
+
+      <section id="detailPane" class="detail-pane" aria-label="Item details"></section>
+    </main>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".keyvault,.json,application/json" hidden>
+
+<div id="toastHost" class="toast-host" role="status" aria-live="polite"></div>
+
+<div id="printKit" class="print-kit" aria-hidden="true"></div>
+
+<noscript>
+  <div class="noscript">KeyVault needs JavaScript to encrypt and decrypt your vault in this browser.</div>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

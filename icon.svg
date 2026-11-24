@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="KeyVault">
+  <rect width="512" height="512" rx="112" fill="#0c0f14"/>
+  <path d="M256 88l132 50v112c0 88-56 148-132 174-76-26-132-86-132-174V138z" fill="#3b6ef0"/>
+  <path d="M196 256l41 41 80-86" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
